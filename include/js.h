@@ -1713,18 +1713,18 @@ typedef struct {
   void *context;
   js_finalize_cb finalize_cb;
   void *finalize_hint;
-} js_threadsafe_function_info_t;
+} js__threadsafe_function_info_t;
 
 static inline void
 js__threadsafe_function_call(napi_env env, napi_value function, void *context, void *data) {
-  js_threadsafe_function_info_t *info = (js_threadsafe_function_info_t *) context;
+  js__threadsafe_function_info_t *info = (js__threadsafe_function_info_t *) context;
 
   info->cb(env, function, info->context, data);
 }
 
 static inline void
 js__threadsafe_function_finalize(napi_env env, void *data, void *hint) {
-  js_threadsafe_function_info_t *info = (js_threadsafe_function_info_t *) data;
+  js__threadsafe_function_info_t *info = (js__threadsafe_function_info_t *) data;
 
   if (info->finalize_cb) info->finalize_cb(env, info->context, info->finalize_hint);
 
@@ -1739,7 +1739,7 @@ js_create_threadsafe_function(js_env_t *env, js_value_t *function, size_t queue_
   status = napi_create_string_utf8(env, "js_threadsafe_function_t", NAPI_AUTO_LENGTH, &resource_name);
   assert(status == napi_ok);
 
-  js_threadsafe_function_info_t *info = (js_threadsafe_function_info_t *) malloc(sizeof(js_threadsafe_function_info_t));
+  js__threadsafe_function_info_t *info = (js__threadsafe_function_info_t *) malloc(sizeof(js__threadsafe_function_info_t));
 
   info->cb = cb;
   info->context = context;
@@ -1755,7 +1755,7 @@ js_create_threadsafe_function(js_env_t *env, js_value_t *function, size_t queue_
 
 static inline int
 js_get_threadsafe_function_context(js_threadsafe_function_t *function, void **result) {
-  js_threadsafe_function_info_t *info;
+  js__threadsafe_function_info_t *info;
   napi_status status = napi_get_threadsafe_function_context(function, (void **) &info);
   if (status == napi_ok) *result = info->context;
   return js_convert_from_status(status);

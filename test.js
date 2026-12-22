@@ -9,6 +9,10 @@ build('test/fixtures/c++', (t, addon) => {
   t.is(addon, 'Hello from addon')
 })
 
+build('test/fixtures/jstl', (t, addon) => {
+  t.is(addon, 'Hello from addon')
+})
+
 build('test/fixtures/experimental', { skip: isBare }, (t, addon) => {
   t.ok(addon.sharedArrayBuffer instanceof SharedArrayBuffer)
   t.is(addon.isSharedArrayBuffer, true)
